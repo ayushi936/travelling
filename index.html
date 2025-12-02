@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Travel Agency — Basic HTML</title>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;margin:0;color:#222}
+    header{background:#0b76bd;color:#fff;padding:20px}
+    .container{max-width:1000px;margin:18px auto;padding:0 16px}
+    nav a{color:#fff;margin-right:12px;text-decoration:none}
+    .hero{background:#f6f9fb;padding:18px;border-radius:6px}
+    .grid{display:flex;gap:18px}
+    .col{flex:1}
+    .card{border:1px solid #eee;padding:12px;border-radius:6px;margin-bottom:12px}
+    .package-list li{margin:10px 0}
+    .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .gallery img{width:100%;height:200px;object-fit:cover;border-radius:6px}
+    form input,form select,form textarea{width:100%;padding:8px;margin:6px 0;border:1px solid #ccc;border-radius:4px}
+    footer{text-align:center;color:#666;padding:18px;font-size:0.9rem}
+    .meta{font-size:0.9rem;color:#666}
+    @media(max-width:700px){.grid{flex-direction:column}.gallery{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>WanderWell Travel Agency</h1>
+      <nav>
+        <a href="#packages">Packages</a>
+        <a href="#booking">Booking</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#tips">Travel Tips</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h2>Your Adventure Awaits</h2>
+      <p class="meta">Hand-picked tour packages, easy booking (mailto form), and local travel tips. Static HTML — no JavaScript required.</p>
+    </section>
+
+    <div class="grid" style="margin-top:18px">
+      <div class="col">
+
+        <section id="packages" class="card">
+          <h3>Featured Tour Packages</h3>
+          <ul class="package-list">
+            <li><strong>Paris City Break (4 days)</strong> — Highlights: Eiffel Tower, Seine cruise, Louvre (starting from $499)</li>
+            <li><strong>Maldives Relaxation (6 days)</strong> — Overwater bungalow, snorkeling, island hopping (starting from $1299)</li>
+            <li><strong>Japan Cultural Trail (8 days)</strong> — Tokyo, Kyoto temples, traditional ryokan stay (starting from $999)</li>
+            <li><strong>Peru: Machu Picchu Express (7 days)</strong> — Lima, Cusco, guided Machu Picchu visit (starting from $1199)</li>
+          </ul>
+          <p>Each package includes accommodation, select transfers, and guided activities. Prices shown are examples and may vary.</p>
+        </section>
+
+        <section id="booking" class="card">
+          <h3>Book a Package (opens email)</h3>
+          <p>Since this page is plain HTML with no server, the booking form uses <code>mailto:</code> to open your email client. Replace <code>bookings@wanderwell.example</code> with your real agency email when deploying.</p>
+
+          <form action="mailto:bookings@wanderwell.example" method="GET" enctype="text/plain">
+            <label for="name">Full name</label>
+            <input id="name" name="Name" type="text" placeholder="Your full name" required>
+
+            <label for="email">Email</label>
+            <input id="email" name="Email" type="email" placeholder="you@example.com" required>
+
+            <label for="package">Select package</label>
+            <select id="package" name="Package">
+              <option>Paris City Break (4 days)</option>
+              <option>Maldives Relaxation (6 days)</option>
+              <option>Japan Cultural Trail (8 days)</option>
+              <option>Peru: Machu Picchu Express (7 days)</option>
+            </select>
+
+            <label for="dates">Preferred dates</label>
+            <input id="dates" name="Dates" type="text" placeholder="e.g., 2026-02-10 to 2026-02-16">
+
+            <label for="message">Additional requests</label>
+            <textarea id="message" name="Message" rows="4" placeholder="Any special requests or questions"></textarea>
+
+            <input type="submit" value="Send booking request via email">
+          </form>
+        </section>
+
+        <section id="tips" class="card">
+          <h3>Travel Tips</h3>
+          <ul>
+            <li>Always carry photocopies of your passport and scan them to your email.</li>
+            <li>Check visa requirements and local entry rules well before departure.</li>
+            <li>Purchase travel insurance that covers medical evacuation and activities you plan to do.</li>
+            <li>Pack layers — weather can change quickly at many destinations.</li>
+            <li>Learn a few words of the local language — it helps and locals appreciate it.</li>
+          </ul>
+        </section>
+
+      </div>
+
+      <aside class="col">
+        <section id="gallery" class="card">
+          <h3>Gallery of Destinations</h3>
+          <div class="gallery">
+            <!-- Replace these sample images with your own high-resolution images when deploying -->
+            <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1200&q=60" alt="Eiffel Tower, Paris">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=60" alt="Maldives beach">
+            <img src="https://images.unsplash.com/photo-1549693578-d683be217e58?auto=format&fit=crop&w=1200&q=60" alt="Kyoto temple">
+            <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c0?auto=format&fit=crop&w=1200&q=60" alt="Machu Picchu">
+          </div>
+          <p class="meta">Tip: Click any image and save it, or replace the <code>src</code> with your own image files for offline use.</p>
+        </section>
+
+        <section id="contact" class="card">
+          <h3>Contact & About</h3>
+          <p>WanderWell Travel — expert local guides, curated experiences, flexible dates.</p>
+          <p class="meta">Email: <a href="mailto:info@wanderwell.example">info@wanderwell.example</a></p>
+          <p class="meta">Phone: +1-555-012-3456</p>
+        </section>
+
+        <section class="card">
+          <h3>FAQ (Quick)</h3>
+          <p><strong>Q:</strong> Do you offer custom itineraries?<br><strong>A:</strong> Yes — contact us with your interests and dates.</p>
+          <p><strong>Q:</strong> Can we book flights?<br><strong>A:</strong> Flight booking is available upon request; add flight details in your booking email.</p>
+        </section>
+      </aside>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© WanderWell Travel Agency — Basic HTML Demo. This file is static HTML — to collect bookings and comments online, connect the forms to a server or use a form service.</p>
+    </div>
+  </footer>
+</body>
+</html>
